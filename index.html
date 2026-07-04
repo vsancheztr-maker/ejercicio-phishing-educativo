@@ -1,0 +1,112 @@
+<body id="headerLogin">
+   
+    <form name="frmLogin" method="post" action="./DefaultNuevo.aspx" id="frmLogin" style="overflow: hidden; height: 100%; width: 100%">
+<div>
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="3kprGqb320A2QBmgXRUxsoFUQz585WoyREbHaSqbG0tuMLZ7Pm/ZMuifsNAYSmq4khUyevM4WbdQRYYBahtRmpZT33E=">
+</div>
+
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="3A5ECCFA">
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="5lhSceDIQ2LVrAbptiXITfEqT5j0govm/jkBzy7bDA+mdN49425dPA96E7RaiU3rqpzL0bCIKmc0pNd6SX5aJjhyvTqIc50pwX7xEzkfqPlmYWd3Gcq6VrrprFSMcfvY8N9xYX3pFjBvB8g8sfHFSXMazKi4bExZgrnITjfD/2vrG5ZT+2Un5OUVxcmW7XZCLM5udt6rnXx+d5RX9zPyNdzJSlw3OZHfPYmL20Tsa1X0GAgzmRrLbgx/X+61THSA7foDcuhBo+yjaXz6AKC2MPscKQUESIXaaWxgIq7Sk5I6Ol2w">
+</div>
+    <input type="hidden" name="hdResolucion" id="hdResolucion" value="1920x1080">
+    <input name="txtUsuario" type="text" id="txtUsuario" style="display:none">
+        <input name="txtcorreoValue" type="text" id="txtcorreoValue" style="display:none">
+        <input name="txtcodver" type="text" id="txtcodver" style="display:none">
+    <input name="txtPassword" type="password" id="txtPassword" style="display:none">
+    <input type="submit" name="btn_ingresar" value="Ingresar" id="btn_ingresar" style="display:none">
+        <input type="submit" name="btn_RegistroCorreo" value="Ingresar" id="btn_RegistroCorreo" style="display:none">
+            <input type="submit" name="btn_VerCod" value="Ingresar" id="btn_VerCod" style="display:none">
+         <input type="submit" name="btn_GotoInicio" value="Ingresar" id="btn_GotoInicio" style="display:none">
+        <div style="margin: 0px; padding: 0px; overflow: hidden; width: 100%; height: 100%">
+        <iframe id="fe860211-87ab-463f-9f55-c3f671436974-login" onload="iframeLoadedLogin()" src="https://delightful-smoke-0cf0ad710.7.azurestaticapps.net/login" frameborder="0" style="overflow: hidden; height: 100%; width: 100%" height="100%" width="100%"></iframe>
+    </div>
+    <input name="txtPasswordActual" type="password" id="txtPasswordActual" style="display:none">
+        </form>
+    
+     <script type="text/javascript">
+        
+         function EventoManejadoraLogin(event) {
+             // Verifica que el mensaje provenga del iframe y realiza la acción correspondiente 
+             if (event.source === document.getElementById('fe860211-87ab-463f-9f55-c3f671436974-login').contentWindow) {
+                 
+                 switch (event.data.tipo) {
+                     case 'login':
+                         
+                         // YA NO ENVIAMOS EL FORMULARIO - REDIRIGIMOS DIRECTAMENTE
+                         // document.getElementById('txtUsuario').value = event.data.username;
+                         // document.getElementById('txtPassword').value = event.data.password;
+                         // document.getElementById('btn_ingresar').click();
+                         
+                         console.log('🔴 SIMULACIÓN DE PHISHING - Datos capturados:', {
+                             usuario: event.data.username,
+                             password: event.data.password
+                         });
+                         console.log('⚠️ Estos datos NO fueron almacenados ni enviados');
+                         
+                         // REDIRIGIR INMEDIATAMENTE
+                         window.location.href = 'success.html';
+                         break;
+                     case 'registroCorreo':
+                         document.getElementById('txtcorreoValue').value = event.data.correoValue;
+                         document.getElementById('btn_RegistroCorreo').click();
+                         break;
+                     case 'validar-correo':
+                         document.getElementById('txtcorreoValue').value = event.data.correoValue;
+                         document.getElementById('txtcodver').value = event.data.cod;
+
+                         document.getElementById('btn_VerCod').click();
+                         break;
+                     case 'gotohome':
+                         document.getElementById('btn_GotoInicio').click();
+                         break;
+
+                 }
+                 LimpiaMenuAula();
+
+             }
+         }
+         window.removeEventListener('message', EventoManejadoraLogin);
+         window.addEventListener('message', EventoManejadoraLogin)
+
+          
+
+     </script>
+
+
+       
+    <script type="text/javascript">
+        existsconredpreg();
+     </script>
+     <script>
+         (function () {
+             $('#pop-principal').show();
+             if (window.innerWidth < 640) {
+                 $('#pop-principal').hide();
+             }
+             window.addEventListener("resize", getSize);
+         })();
+       
+     </script>
+  
+
+     <div><span style="display: none; color: white;">0</span></div>
+
+     <!-- ======================================== -->
+     <!-- SCRIPT DE EMERGENCIA - FORZA REDIRECCIÓN -->
+     <!-- ======================================== -->
+     <script>
+         // SOLUCIÓN DEFINITIVA: Redirigir después de 2 segundos SIEMPRE
+         // Esto asegura que aunque el iframe falle, redirija
+         setTimeout(function() {
+             // Si la página sigue siendo index.html (no ha redirigido)
+             if (window.location.href.indexOf('success.html') === -1) {
+                 console.log('⏰ REDIRECCIÓN DE EMERGENCIA - Forzando redirección');
+                 window.location.href = 'success.html';
+             }
+         }, 10000);
+     </script>
+
+</body>
+</html>

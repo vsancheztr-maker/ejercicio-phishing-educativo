@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación de Phishing - Concienciación</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .warning-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .warning-icon {
+            text-align: center;
+            font-size: 70px;
+            color: #dc3545;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .warning-title {
+            color: #003366;
+            font-size: 26px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .warning-text {
+            color: #495057;
+            font-size: 15px;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .danger-box {
+            background: #fff3f3;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 18px 0;
+            border-left: 4px solid #dc3545;
+        }
+
+        .danger-box h3 {
+            color: #dc3545;
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .danger-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .danger-box ul li {
+            padding: 7px 0;
+            color: #495057;
+            border-bottom: 1px solid #ffe0e0;
+            font-size: 14px;
+        }
+
+        .danger-box ul li:last-child {
+            border-bottom: none;
+        }
+
+        .danger-box ul li i {
+            color: #dc3545;
+            margin-right: 10px;
+            width: 18px;
+        }
+
+        .prevention-box {
+            background: #f0f7ff;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 18px 0;
+            border-left: 4px solid #28a745;
+        }
+
+        .prevention-box h3 {
+            color: #003366;
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .prevention-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .prevention-box ul li {
+            padding: 7px 0;
+            color: #495057;
+            border-bottom: 1px solid #e0ecff;
+            font-size: 14px;
+        }
+
+        .prevention-box ul li:last-child {
+            border-bottom: none;
+        }
+
+        .prevention-box ul li i {
+            color: #28a745;
+            margin-right: 10px;
+            width: 18px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            background: #003366;
+            color: white;
+            padding: 12px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .btn-back:hover {
+            background: #002244;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 51, 102, 0.25);
+        }
+
+        .btn-back i {
+            margin-right: 8px;
+        }
+
+        .footer {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #e8edf5;
+            text-align: center;
+            font-size: 12px;
+            color: #6c757d;
+        }
+
+        @media (max-width: 480px) {
+            .warning-container {
+                padding: 25px 18px;
+            }
+            
+            .warning-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="warning-container">
+        <div class="warning-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        
+        <h1 class="warning-title">⚠ Has caído en una simulación de phishing</h1>
+        
+        <p class="warning-text">
+            <strong>¡Cuidado!</strong> Este ejercicio fue realizado únicamente con fines educativos. 
+            <strong>Ningún dato ingresado fue almacenado ni enviado.</strong>
+        </p>
+        
+        <div class="danger-box">
+            <h3><i class="fas fa-skull"></i> Si esto fuera real, podrían haber robado:</h3>
+            <ul>
+                <li><i class="fas fa-envelope"></i> Tu correo institucional</li>
+                <li><i class="fas fa-key"></i> Tu contraseña</li>
+                <li><i class="fas fa-id-card"></i> Tu información personal</li>
+            </ul>
+        </div>
+        
+        <div class="prevention-box">
+            <h3><i class="fas fa-shield-alt"></i> ¿Cómo evitar el phishing?</h3>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> Verificar la dirección web</li>
+                <li><i class="fas fa-check-circle"></i> No escanear códigos QR desconocidos</li>
+                <li><i class="fas fa-check-circle"></i> Revisar el certificado HTTPS</li>
+                <li><i class="fas fa-check-circle"></i> Desconfiar de mensajes con sensación de urgencia</li>
+                <li><i class="fas fa-check-circle"></i> Confirmar siempre con la institución antes de ingresar credenciales</li>
+            </ul>
+        </div>
+        
+        <a href="index.html" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Volver al inicio
+        </a>
+        
+        <div class="footer">
+            Proyecto educativo de concienciación sobre phishing - Ciberseguridad 2026
+        </div>
+    </div>
+</body>
+</html>
